@@ -1,11 +1,8 @@
-
+"""This is the main entrypoint of the application."""
 
 from src.data.models import ClientRecord, AirlineRecord, FlightRecord
+from src.record.record_validator import validate_record
 import datetime
-
-
-
-
 
 def main():
     client = ClientRecord(
@@ -28,9 +25,9 @@ def main():
         start_city="London",
         end_city="Paris",
     )
-    print(client)
-    print(airline)
-    print(flight)
+    validate_record(client)
+    validate_record(airline)
+    validate_record(flight)
 
 if __name__ == "__main__":
     main()
