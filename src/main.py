@@ -2,6 +2,7 @@
 
 from src.data.models import ClientRecord, AirlineRecord, FlightRecord
 from src.record.record_validator import validate_record
+from src.record.storage_manager import save_records, load_records
 import datetime
 
 def main():
@@ -25,9 +26,15 @@ def main():
         start_city="London",
         end_city="Paris",
     )
-    validate_record(client)
-    validate_record(airline)
-    validate_record(flight)
+
+    test_record_list = []
+    test_record_list.append(client)
+    test_record_list.append(airline)
+    test_record_list.append(flight)
+    save_records(test_record_list)
+    loaded_records = load_records()
+    print(loaded_records)
+
 
 if __name__ == "__main__":
     main()

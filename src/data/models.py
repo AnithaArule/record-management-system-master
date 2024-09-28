@@ -1,6 +1,6 @@
 """This file contains the models used for the records."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from datetime import datetime
 
 @dataclass
@@ -18,12 +18,18 @@ class ClientRecord:
     phone_number: str
     type: str = "Client"
 
+    def to_dict(self):
+        return asdict(self)
+
 @dataclass
 class AirlineRecord:
     """Airline record data class."""
     id: int
     company_name: str
     type: str = "Airline"
+
+    def to_dict(self):
+        return asdict(self)
 
 @dataclass
 class FlightRecord:
@@ -33,3 +39,6 @@ class FlightRecord:
     date: datetime
     start_city: str
     end_city: str
+
+    def to_dict(self):
+        return {**asdict(self), 'date': self.date.isoformat()}
