@@ -20,7 +20,7 @@ class RecordManager:
     def delete_record(self, record_identifier: Union[int, tuple], record_type: str) -> None:
         """Delete a record by ID and type. Iterates through the list and sets itself to those which do not match on identifier and type."""
         if isinstance(record_identifier, int):
-            self.records = [r for r in self.records if not (r.get('id') != record_identifier and r['type'] == record_type)]
+            self.records = [r for r in self.records if not (r.get('id') == record_identifier and r['type'] == record_type)]
         elif isinstance(record_identifier, tuple):
             client_id, airline_id, = record_identifier
             self.records = [r for r in self.records if not (r.get('client_id') == client_id and r.get('airline_id') == airline_id)]
@@ -34,8 +34,7 @@ class RecordManager:
                     if r.get('client_id') == record.client_id and r.get('airline_id') == record.airline_id:
                         self.records[i] = record.to_dict()
                         break
-                elif r.get('id') == record.id:
-                    """TODO: Fix Airline record types not being deleted."""
+                elif r.get('id') == record.id and r['type'] == record.type:
                     self.records[i] = record.to_dict()
                     break
             save_records(self.records)
@@ -44,7 +43,7 @@ class RecordManager:
         """Get a record by record_identifier and type. Takes in any of the current record types. Returns None if record does not exist."""
         for r in self.records:
             if isinstance(record_identifier, int):
-                """TODO: FIx this. Sometimes a flight record is checked here and it caises a crash. 
+                """TODO: Fix this. Sometimes a flight record is checked here and it caises a crash. 
                 There is probably a similar crash for each of these r['id'] checks."""
                 if r['id'] == record_identifier and r['type'] == record_type:
                     if record_type == "Client":

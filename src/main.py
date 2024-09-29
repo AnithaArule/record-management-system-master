@@ -34,13 +34,19 @@ def main():
     )
     record_manager.create_record(flight)
 
+    print("Initial Created Records:")
+    print(load_records())
+
     retrieved_client = record_manager.search_record(1, "Client")
+    print("Retrieved client:")
     print(retrieved_client)
 
     retrieved_airline = record_manager.search_record(111, "Airline")
+    print("Retrieved airline:")
     print(retrieved_airline)
 
     retrieved_flight = record_manager.search_record((3,3), "Flight")
+    print("Retrieved flight:")
     print(retrieved_flight)
 
     updated_client = ClientRecord(
@@ -69,12 +75,14 @@ def main():
     )
     record_manager.update_record(updated_client)
 
+    print("Updated Records:")
     print(load_records())
 
     record_manager.delete_record(1, "Client")
-    record_manager.delete_record(111, "Client")
-    record_manager.delete_record((3,3), "Client")
+    record_manager.delete_record(111, "Airline")
+    record_manager.delete_record((3,3), "Flight")
 
+    print("Deleted Records:")
     print(load_records())
 
 
