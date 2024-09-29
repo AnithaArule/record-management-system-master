@@ -7,11 +7,14 @@ RECORDS_FILE_PATH = "record/record.jsonl"
 
 def load_records() -> List[Dict]:
     """Load records from the JSON file."""
-    with open(RECORDS_FILE_PATH, 'r') as file:
-        records = json.load(file)
-    return records
+    try:
+        with open(RECORDS_FILE_PATH, 'r') as file:
+            records = json.load(file)
+        return records
+    except Exception as e:
+        return []
 
 def save_records(records: List) -> None:
     """Save records to the JSON file."""
     with open(RECORDS_FILE_PATH, 'w', encoding='utf-8') as file:
-        json.dump([record.to_dict() for record in records], file, indent=2)
+        json.dump([record for record in records], file, indent=2)
