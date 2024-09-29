@@ -1,9 +1,9 @@
 """This is the main entrypoint of the application."""
+from datetime import datetime
 
 from src.data.models import ClientRecord, AirlineRecord, FlightRecord
 from src.record.record_manager import RecordManager
-from src.record.record_validator import validate_record
-from src.record.storage_manager import save_records, load_records
+from src.record.storage_manager import load_records
 
 def main():
     record_manager = RecordManager()
@@ -22,20 +22,26 @@ def main():
     )
     record_manager.create_record(client)
 
-    # airline = AirlineRecord(id=1, company_name="Airline 1")
-    # record_manager.create_record(airline)
+    airline = AirlineRecord(id=111, company_name="Airline 111")
+    record_manager.create_record(airline)
 
-    # flight = FlightRecord(
-    #     client_id=1,
-    #     airline_id=1,
-    #     date=datetime(2023, 7, 1, 10, 0),
-    #     start_city="London",
-    #     end_city="Paris",
-    # )
-    # record_manager.create_record(flight)
+    flight = FlightRecord(
+        client_id=3,
+        airline_id=3,
+        date= datetime(2023, 7, 1, 10, 0),
+        start_city="London",
+        end_city="Paris",
+    )
+    record_manager.create_record(flight)
 
     retrieved_client = record_manager.search_record(1, "Client")
     print(retrieved_client)
+
+    retrieved_airline = record_manager.search_record(111, "Airline")
+    print(retrieved_airline)
+
+    retrieved_flight = record_manager.search_record((3,3), "Flight")
+    print(retrieved_flight)
 
     updated_client = ClientRecord(
         id=1,
@@ -51,9 +57,23 @@ def main():
     )
     record_manager.update_record(updated_client)
 
+    updated_airline = AirlineRecord(id=111, company_name="Airline 222")
+    record_manager.update_record(updated_airline)
+
+    updated_client = FlightRecord(
+        client_id=3,
+        airline_id=3,
+        date= datetime(2023, 12, 12, 12, 0),
+        start_city="Madrid",
+        end_city="Tokyo",
+    )
+    record_manager.update_record(updated_client)
+
     print(load_records())
 
     record_manager.delete_record(1, "Client")
+    record_manager.delete_record(111, "Client")
+    record_manager.delete_record((3,3), "Client")
 
     print(load_records())
 
