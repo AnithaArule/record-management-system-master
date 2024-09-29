@@ -22,8 +22,25 @@ def main():
     )
     record_manager.create_record(client)
 
+    duplicate_client = ClientRecord(
+        id=1,
+        name="John Smith",
+        address_line_1="123 Road",
+        address_line_2="Some Place",
+        address_line_3="Some Town",
+        city="City",
+        state="DC",
+        zip_code="101",
+        country="USA",
+        phone_number="101101"
+    )
+    record_manager.create_record(duplicate_client)
+
     airline = AirlineRecord(id=111, company_name="Airline 111")
     record_manager.create_record(airline)
+
+    duplicate_airline = AirlineRecord(id=111, company_name="Airline 111")
+    record_manager.create_record(duplicate_airline)
 
     flight = FlightRecord(
         client_id=3,
@@ -32,9 +49,17 @@ def main():
         start_city="London",
         end_city="Paris",
     )
-    record_manager.create_record(flight)
 
-    print("Initial Created Records:")
+    duplicate_flight = FlightRecord(
+        client_id=3,
+        airline_id=3,
+        date= datetime(2023, 7, 1, 10, 0),
+        start_city="London",
+        end_city="Paris",
+    )
+    record_manager.create_record(duplicate_flight)
+
+    print("Initial Created Records (Should contain no duplicates):")
     print(load_records())
 
     retrieved_client = record_manager.search_record(1, "Client")

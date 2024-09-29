@@ -11,9 +11,8 @@ class RecordManager:
         self.records = load_records()
 
     def create_record(self, record: Union[ClientRecord, AirlineRecord, FlightRecord]) -> None:
-        """Create a new record. Takes in any of the current record types."""
-        if validate_record(record):
-            """TODO: Add additional check to only add records if its key 'record_identifier' for its type do not already exist."""
+        """Create a new record, only if record is valid and identifiers for its type are not already taken. Takes in any of the current record types."""
+        if validate_record(record) and not self.record_already_exists(record):
             self.records.append(record.to_dict())
             save_records(self.records)
 
@@ -55,3 +54,13 @@ class RecordManager:
                 if record_type == "Flight" and r.get('client_id') == client_id and r.get('airline_id') == airline_id:
                     return FlightRecord(**r)
         return None
+
+    def record_already_exists(self, record: Union[ClientRecord, AirlineRecord, FlightRecord]) -> bool:
+        """Check if record of same 'type' and identifiers already exists"""
+        for i, r in enumerate(self.records):
+            if isinstance(record, FlightRecord):
+                if r.get('client_id') == record.client_id and r.get('airline_id') == record.airline_id:
+                    return True
+            elif r.get('id') == record.id and r['type'] == record.type:
+                return True
+        return False
