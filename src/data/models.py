@@ -39,6 +39,7 @@ class FlightRecord:
     date: datetime
     start_city: str
     end_city: str
+    type: str = "Flight"
 
     def to_dict(self):
         return {**asdict(self), 'date': self.date.isoformat()}
