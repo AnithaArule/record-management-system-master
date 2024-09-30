@@ -63,7 +63,7 @@ def main():
     print(load_records())
 
     retrieved_client = record_manager.search_record(1, "Client")
-    print("Retrieved client:")
+    print("Retrieved client: by search ")
     print(retrieved_client)
 
     retrieved_airline = record_manager.search_record(111, "Airline")
