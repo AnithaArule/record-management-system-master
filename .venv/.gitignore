@@ -2,3 +2,5 @@
  .idea/
  src/data/__pycache__/
  src/record/__pycache__/
+ .venv/
+ tests/__pycache__/
